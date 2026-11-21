@@ -1,0 +1,312 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>تحميل تطبيق مدارس ابن زيدون</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; }
+
+    body {
+      background: #0a2a5e;
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+    }
+
+    .download-card {
+      background: #ffffff;
+      max-width: 700px; width: 100%;
+      border-radius: 35px;
+      padding: 40px 30px;
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.4);
+      text-align: center;
+      border-top: 6px solid #1e4a8a;
+    }
+
+    /* صورة التطبيق */
+    .app-image {
+      width: 140px; height: 140px;
+      margin: 0 auto 20px;
+      border-radius: 30px;
+      overflow: hidden;
+      box-shadow: 0 10px 25px rgba(30, 74, 138, 0.3);
+      border: 4px solid #e8f0ff;
+      background: #f0f4ff;
+      display: flex; align-items: center; justify-content: center;
+    }
+    .app-image img {
+      width: 100%; height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    h1 {
+      font-size: 1.9rem;
+      color: #0a2a5e;
+      margin-bottom: 8px;
+      font-weight: 800;
+      line-height: 1.4;
+    }
+    .subhead {
+      font-size: 1.05rem;
+      color: #4a6fa5;
+      margin-bottom: 25px;
+      font-weight: 600;
+      border-bottom: 2px dashed #c9d9f5;
+      padding-bottom: 18px;
+      display: inline-block;
+      padding-left: 20px; padding-right: 20px;
+    }
+
+    .app-info {
+      display: flex; align-items: center; justify-content: center;
+      gap: 25px; flex-wrap: wrap; margin-bottom: 28px;
+      background: #f0f4ff;
+      padding: 20px; border-radius: 30px;
+      border: 1px solid #d0ddf5;
+    }
+    .app-info-icon {
+      width: 70px; height: 70px;
+      background: #1e4a8a;
+      border-radius: 20px;
+      display: flex; align-items: center; justify-content: center;
+      box-shadow: 0 5px 12px rgba(30, 74, 138, 0.25);
+    }
+    .app-info-icon i { font-size: 38px; color: #ffffff; }
+    .app-details { text-align: right; }
+    .app-details h3 { color: #0a2a5e; font-size: 1.3rem; margin-bottom: 5px; }
+    .app-details p {
+      color: #4a6fa5; font-size: 0.95rem;
+      display: flex; align-items: center; gap: 8px; flex-wrap: wrap;
+    }
+    .stars { color: #fbbf24; margin-right: 5px; }
+
+    /* زر التحميل */
+    .download-buttons {
+      display: flex; justify-content: center;
+      margin-bottom: 22px;
+    }
+    .btn-download {
+      display: flex; align-items: center; justify-content: center;
+      gap: 14px;
+      padding: 18px 45px;
+      border-radius: 50px;
+      font-weight: 800;
+      font-size: 1.3rem;
+      text-decoration: none;
+      color: #ffffff;
+      background: #1e4a8a;
+      box-shadow: 0 10px 25px rgba(30, 74, 138, 0.35);
+      width: 100%;
+      max-width: 380px;
+      border: none; cursor: pointer;
+    }
+    .btn-download i { font-size: 1.6rem; }
+    .btn-download:hover {
+      background: #2a5298;
+    }
+
+    /* قسم QR والنسخ */
+    .qr-section {
+      display: flex; flex-wrap: wrap;
+      align-items: center; justify-content: center;
+      gap: 25px; margin-top: 10px;
+      background: #f0f4ff;
+      padding: 22px;
+      border-radius: 30px;
+      border: 1px solid #d0ddf5;
+    }
+    .qr-box {
+      background: #fff; padding: 10px;
+      border-radius: 15px;
+      display: flex; align-items: center; justify-content: center;
+      min-width: 150px; min-height: 150px;
+      border: 2px solid #d0ddf5;
+    }
+    .qr-info { text-align: right; max-width: 260px; }
+    .qr-info h4 { color: #0a2a5e; margin-bottom: 8px; font-size: 1.1rem; }
+    .qr-info p { color: #4a6fa5; font-size: 0.9rem; margin-bottom: 12px; line-height: 1.6; }
+
+    .copy-btn {
+      background: #1e4a8a;
+      color: #fff;
+      border: none; padding: 11px 20px;
+      border-radius: 30px; cursor: pointer;
+      font-weight: 700; font-size: 0.9rem;
+      display: inline-flex; align-items: center; gap: 8px;
+    }
+    .copy-btn:hover {
+      background: #2a5298;
+    }
+
+    .note {
+      margin-top: 20px; font-size: 0.9rem; color: #4a6fa5;
+      display: flex; align-items: center; justify-content: center;
+      gap: 8px; background: #e3ecff;
+      padding: 12px 20px; border-radius: 40px;
+      border: 1px solid #d0ddf5;
+    }
+    .note i { color: #1e4a8a; }
+
+    .version {
+      margin-top: 18px; font-size: 0.85rem; color: #6b8fc4;
+      display: flex; justify-content: center; gap: 15px; flex-wrap: wrap;
+    }
+    .version span {
+      background: #e3ecff; padding: 6px 14px;
+      border-radius: 20px;
+      border: 1px solid #d0ddf5;
+      display: inline-flex; align-items: center; gap: 6px;
+    }
+    .version span i { color: #1e4a8a; }
+
+    /* توست نسخ الرابط */
+    .toast {
+      position: fixed; bottom: 30px; left: 50%;
+      transform: translateX(-50%) translateY(100px);
+      background: #1e4a8a;
+      color: white;
+      padding: 14px 28px; border-radius: 50px;
+      font-weight: 700; opacity: 0;
+      transition: all 0.4s ease;
+      box-shadow: 0 10px 25px rgba(0,0,0,0.35);
+      z-index: 999;
+      display: flex; align-items: center; gap: 8px;
+    }
+    .toast.show {
+      transform: translateX(-50%) translateY(0);
+      opacity: 1;
+    }
+
+    @media (max-width: 550px) {
+      .download-card { padding: 30px 20px; border-radius: 30px; }
+      h1 { font-size: 1.4rem; }
+      .app-info { flex-direction: column; text-align: center; gap: 15px; }
+      .app-details { text-align: center; }
+      .app-details p { justify-content: center; }
+      .btn-download { font-size: 1.1rem; padding: 16px 25px; }
+      .btn-download i { font-size: 1.3rem; }
+      .app-image { width: 120px; height: 120px; }
+      .qr-section { flex-direction: column; text-align: center; }
+      .qr-info { text-align: center; }
+    }
+  </style>
+</head>
+<body>
+  <div class="download-card">
+
+    <!-- صورة التطبيق -->
+    <div class="app-image">
+      <img src="https://i.postimg.cc/s2vJ7pbj/Messenger-creation-FCF91EAF-38C8-49B7-8A47-BA0B1B4E0D39.jpg" alt="شعار تطبيق مدارس ابن زيدون">
+    </div>
+
+    <!-- العنوان -->
+    <h1>تحميل تطبيق مدارس ابن زيدون</h1>
+    <div class="subhead">بوابة التعليم الذكي</div>
+
+    <!-- معلومات التطبيق -->
+    <div class="app-info">
+      <div class="app-info-icon">
+        <i class="fas fa-graduation-cap"></i>
+      </div>
+      <div class="app-details">
+        <h3>تطبيق ابن زيدون</h3>
+        <p>
+          <i class="fas fa-star stars"></i> 4.5
+          <span>|</span>
+          <i class="fas fa-hdd"></i> 9.6 MB
+          <span>|</span>
+          <i class="fas fa-code-branch"></i> v1.0.0
+        </p>
+      </div>
+    </div>
+
+    <!-- زر التحميل -->
+    <div class="download-buttons">
+      <a href="https://loadly.io/offjKfhO" target="_blank" rel="noopener" class="btn-download">
+        <i class="fas fa-download"></i>
+        تحميل التطبيق
+      </a>
+    </div>
+
+    <!-- قسم QR والنسخ -->
+    <div class="qr-section">
+      <div class="qr-box" id="qrcode"></div>
+      <div class="qr-info">
+        <h4>امسح الرمز للتحميل</h4>
+        <p>افتح كاميرا هاتفك وامسح الـ QR Code لتحميل التطبيق مباشرة</p>
+        <button class="copy-btn" onclick="copyLink()">
+          <i class="fas fa-copy"></i> نسخ رابط التحميل
+        </button>
+      </div>
+    </div>
+
+    <!-- ملاحظة -->
+    <div class="note">
+      <i class="fas fa-info-circle"></i>
+      التطبيق متاح لأجهزة الأندرويد — الإصدار 1.0.0 (9.6 MB)
+    </div>
+
+    <!-- معلومات الإصدار -->
+    <div class="version">
+      <span><i class="fas fa-code-branch"></i> الإصدار 1.0.0</span>
+      <span><i class="fas fa-hdd"></i> 9.6 MB</span>
+      <span><i class="fas fa-calendar-alt"></i> تحديث 2026</span>
+    </div>
+  </div>
+
+  <div class="toast" id="toast">
+    <i class="fas fa-check-circle"></i> تم نسخ الرابط بنجاح
+  </div>
+
+  <script>
+    const DOWNLOAD_URL = "https://loadly.io/offjKfhO";
+
+    // توليد QR Code
+    new QRCode(document.getElementById("qrcode"), {
+      text: DOWNLOAD_URL,
+      width: 130,
+      height: 130,
+      colorDark: "#0a2a5e",
+      colorLight: "#ffffff",
+      correctLevel: QRCode.CorrectLevel.H
+    });
+
+    // نسخ الرابط
+    function copyLink() {
+      if (navigator.clipboard && window.isSecureContext) {
+        navigator.clipboard.writeText(DOWNLOAD_URL).then(showToast).catch(fallbackCopy);
+      } else {
+        fallbackCopy();
+      }
+    }
+
+    function fallbackCopy() {
+      const textarea = document.createElement("textarea");
+      textarea.value = DOWNLOAD_URL;
+      textarea.style.position = "fixed";
+      textarea.style.opacity = "0";
+      document.body.appendChild(textarea);
+      textarea.select();
+      try {
+        document.execCommand("copy");
+        showToast();
+      } catch (e) {
+        alert("تعذر النسخ، الرابط: " + DOWNLOAD_URL);
+      }
+      document.body.removeChild(textarea);
+    }
+
+    function showToast() {
+      const toast = document.getElementById("toast");
+      toast.classList.add("show");
+      setTimeout(() => toast.classList.remove("show"), 2500);
+    }
+  </script>
+</body>
+</html>
