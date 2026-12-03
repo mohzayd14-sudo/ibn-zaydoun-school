@@ -28,7 +28,6 @@
       border-top: 6px solid #1e4a8a;
     }
 
-    /* صورة التطبيق */
     .app-image {
       width: 140px; height: 140px;
       margin: 0 auto 20px;
@@ -86,7 +85,6 @@
     }
     .stars { color: #fbbf24; margin-right: 5px; }
 
-    /* زر التحميل */
     .download-buttons {
       display: flex; justify-content: center;
       margin-bottom: 22px;
@@ -111,7 +109,6 @@
       background: #2a5298;
     }
 
-    /* قسم QR والنسخ */
     .qr-section {
       display: flex; flex-wrap: wrap;
       align-items: center; justify-content: center;
@@ -165,7 +162,6 @@
     }
     .version span i { color: #1e4a8a; }
 
-    /* توست نسخ الرابط */
     .toast {
       position: fixed; bottom: 30px; left: 50%;
       transform: translateX(-50%) translateY(100px);
@@ -200,16 +196,13 @@
 <body>
   <div class="download-card">
 
-    <!-- صورة التطبيق -->
     <div class="app-image">
       <img src="https://i.postimg.cc/s2vJ7pbj/Messenger-creation-FCF91EAF-38C8-49B7-8A47-BA0B1B4E0D39.jpg" alt="شعار تطبيق مدارس ابن زيدون">
     </div>
 
-    <!-- العنوان -->
     <h1>تحميل تطبيق مدارس ابن زيدون</h1>
     <div class="subhead">بوابة التعليم الذكي</div>
 
-    <!-- معلومات التطبيق -->
     <div class="app-info">
       <div class="app-info-icon">
         <i class="fas fa-graduation-cap"></i>
@@ -226,15 +219,13 @@
       </div>
     </div>
 
-    <!-- زر التحميل -->
     <div class="download-buttons">
-      <a href="https://loadly.io/BP5DPMrm" target="_blank" rel="noopener" class="btn-download">
+      <a href="https://loadly.io/1Xs1Du6W" target="_blank" rel="noopener" class="btn-download">
         <i class="fas fa-download"></i>
         تحميل التطبيق
       </a>
     </div>
 
-    <!-- قسم QR والنسخ -->
     <div class="qr-section">
       <div class="qr-box" id="qrcode"></div>
       <div class="qr-info">
@@ -246,13 +237,11 @@
       </div>
     </div>
 
-    <!-- ملاحظة -->
     <div class="note">
       <i class="fas fa-info-circle"></i>
       التطبيق متاح لأجهزة الأندرويد — الإصدار 1.0.0 (9.6 MB)
     </div>
 
-    <!-- معلومات الإصدار -->
     <div class="version">
       <span><i class="fas fa-code-branch"></i> الإصدار 1.0.0</span>
       <span><i class="fas fa-hdd"></i> 9.6 MB</span>
@@ -265,9 +254,8 @@
   </div>
 
   <script>
-    const DOWNLOAD_URL = "https://loadly.io/BP5DPMrm";
+    const DOWNLOAD_URL = "https://loadly.io/1Xs1Du6W";
 
-    // توليد QR Code
     new QRCode(document.getElementById("qrcode"), {
       text: DOWNLOAD_URL,
       width: 130,
@@ -277,7 +265,6 @@
       correctLevel: QRCode.CorrectLevel.H
     });
 
-    // نسخ الرابط
     function copyLink() {
       if (navigator.clipboard && window.isSecureContext) {
         navigator.clipboard.writeText(DOWNLOAD_URL).then(showToast).catch(fallbackCopy);
